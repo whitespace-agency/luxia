@@ -1,0 +1,205 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+body {
+  font-family: "Raleway", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style:normal;
+  color: #583a28;
+  background: #fafafa;
+  line-height: 1.5;
+}
+
+
+/* ---------- PARALLAX ---------- */
+.parallax {
+  height: 60vh;
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.parallax2 {
+  background-image: url("imagenes/parallax2.png");
+}
+
+
+/* ---------- CATÁLOGO ---------- */
+.catalogo {
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.catalogo h2 {
+  font-size: 20px;
+  margin-bottom: 1.5rem;
+  color: #403220;
+}
+
+/* Carrusel horizontal */
+.carrusel {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1rem;
+}
+
+.producto {
+  flex: 0 0 auto;
+  width: 250px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  scroll-snap-align: start;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.producto img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 0.5rem;
+}
+
+.producto h3 {
+  margin: 0.5rem 0;
+  font-size: 1.2rem;
+}
+
+/* Botón WhatsApp */
+.btn {
+  display: inline-block;
+  background: #f2decb;
+  color: #583a28;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #d7c1a3;
+}
+
+
+.parallax {
+  position: relative; /* muy importante */
+}
+
+.inicio-btn {
+  position: absolute;
+  bottom: 2rem; /* distancia desde abajo */
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.8rem 1.5rem;
+  background: #f2decb;
+  color: #583a28;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 50px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  
+}
+
+.inicio-btn:hover {
+  background: #d7c1a3;
+}
+
+
+
+/* ---------- FOOTER ---------- */
+footer {
+  background: #f2decb;
+  color: #583a28;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.footer-contenido {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;       /* espacio entre logo y medios de pago */
+  flex-wrap: wrap; /* si la pantalla es muy angosta, se acomodan en dos filas */
+  margin-bottom: 1rem;
+}
+
+.footer-logo {
+  width: 100px;   /* tamaño logo */
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.footer-logo:hover {
+  transform: scale(1.1);
+}
+
+.footer-pagos {
+  width: 150px;   /* tamaño medios de pago */
+  height: auto;
+}
+
+.footer-texto {
+  font-size: 0.9rem;
+}
+
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .overlay h1, .overlay h2 {
+    font-size: 1.8rem;
+  }
+
+  .producto {
+    width: 200px;
+  }
+
+  .logo-footer {
+    width: 60px;
+  }
+}
+
+.parallax {
+    height: 35vh; /* más horizontal */
+    background-position: center;
+  }
+
+/* Animación de productos */
+.producto {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+
+.producto.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.carrusel {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1rem;
+  -webkit-overflow-scrolling: touch; /* suaviza en iOS */
+  scrollbar-width: none; /* Firefox */
+}
+
+.carrusel::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
